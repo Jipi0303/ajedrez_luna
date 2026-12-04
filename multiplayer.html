@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101820" />
+    <meta name="description" content="Ajedrez multijugador en tiempo real, con salas privadas y reloj sincronizado." />
+    <title>Ajedrez · Multijugador</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/multiplayer.css" />
+  </head>
+  <body class="multiplayer-page">
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Volver al ajedrez local">
+          <span class="brand-mark" aria-hidden="true">♞</span>
+          <span>Ajedrez <span class="brand-light">Multijugador</span></span>
+        </a>
+        <div class="mp-topbar-status"><span id="connection-dot" class="live-dot"></span><span id="connection-label">Conectando al servidor…</span></div>
+      </header>
+
+      <main class="main-layout">
+        <section class="play-area" aria-label="Partida de ajedrez en línea">
+          <div class="player-card" id="black-card">
+            <div class="player-info">
+              <span class="player-avatar black-avatar" aria-hidden="true">♚</span>
+              <div class="mp-player-copy">
+                <div class="player-name" id="black-name">Negras</div>
+                <div class="player-subtitle" id="black-subtitle">Esperando jugador</div>
+              </div>
+            </div>
+            <div class="player-actions"><div class="clock" id="clock-b" aria-label="Tiempo de negras">10:00</div></div>
+          </div>
+
+          <div class="board-frame">
+            <div id="mp-board" class="chessboard" role="group" aria-label="Tablero de ajedrez"></div>
+            <div id="mp-board-overlay" class="board-overlay">
+              <div class="overlay-card">
+                <span class="overlay-icon" aria-hidden="true">♟</span>
+                <strong id="overlay-title">Crea o únete a una sala</strong>
+                <span id="overlay-copy">La partida aparecerá aquí cuando haya dos jugadores.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-card" id="white-card">
+            <div class="player-info">
+              <span class="player-avatar white-avatar" aria-hidden="true">♔</span>
+              <div class="mp-player-copy">
+                <div class="player-name" id="white-name">Blancas</div>
+                <div class="player-subtitle" id="white-subtitle">Esperando jugador</div>
+              </div>
+            </div>
+            <div class="player-actions"><div class="clock" id="clock-w" aria-label="Tiempo de blancas">10:00</div></div>
+          </div>
+
+          <div class="board-footer">
+            <div class="turn-indicator"><span class="live-dot" id="game-live-dot"></span><span id="game-status">Conéctate para crear o unirte a una sala.</span></div>
+            <div class="board-controls">
+              <button class="secondary-button" id="flip-button" type="button" title="Voltear el tablero">⇅ <span>Voltear</span></button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-panel" aria-label="Sala y controles de partida">
+          <section class="panel-section start-section">
+            <div class="section-heading">
+              <span class="eyebrow">PARTIDA EN LÍNEA</span>
+              <h1>Juega con alguien a distancia.</h1>
+              <p>Crea una sala privada y comparte el código con tu rival.</p>
+            </div>
+
+            <label class="field-label" for="player-name">Tu nombre</label>
+            <input class="mp-input" id="player-name" type="text" maxlength="24" autocomplete="nickname" value="Jugador" placeholder="Tu nombre" />
+
+            <label class="field-label mp-label-gap" for="time-control">Control de tiempo</label>
+            <select id="time-control" class="select-control">
+              <option value="180+2">Rápidas · 3 min + 2 s</option>
+              <option value="300+0">Rápidas · 5 min</option>
+              <option value="600+0" selected>Estándar · 10 min</option>
+              <option value="900+10">Tranquilas · 15 min + 10 s</option>
+              <option value="1800+0">Clásicas · 30 min</option>
+            </select>
+
+            <div class="mp-create-row">
+              <button class="primary-button" id="create-room" type="button">＋ Crear sala</button>
+            </div>
+
+            <div class="mp-room-divider"><span>O entra a una sala existente</span></div>
+            <label class="field-label" for="room-code">Código de sala</label>
+            <div class="mp-join-row">
+              <input class="mp-input mp-code-input" id="room-code" type="text" maxlength="8" autocapitalize="characters" autocomplete="off" placeholder="Ej. K7PX2A" />
+              <button class="secondary-button" id="join-room" type="button">Unirse</button>
+            </div>
+            <div class="mp-room-actions">
+              <button class="text-button" id="copy-invite" type="button" disabled>Copiar invitación</button>
+              <span id="room-label" class="mp-room-label">Sin sala</span>
+            </div>
+            <p class="microcopy" id="room-hint">Ambos jugadores deben usar la misma dirección del servidor.</p>
+          </section>
+
+          <section class="panel-section moves-section">
+            <div class="moves-heading">
+              <div><span class="eyebrow">REGISTRO</span><h2>Movimientos</h2></div>
+              <span class="move-count" id="move-count">0 jugadas</span>
+            </div>
+            <div class="moves-list" id="moves-list" aria-live="polite">
+              <div class="empty-moves"><span aria-hidden="true">♟</span>Los movimientos aparecerán aquí.</div>
+            </div>
+          </section>
+
+          <section class="panel-section draw-section" id="draw-section" hidden>
+            <div class="draw-message" id="draw-message">Se ha propuesto tablas.</div>
+            <div class="button-row">
+              <button class="primary-button accept-draw" id="accept-draw" type="button">Aceptar tablas</button>
+              <button class="secondary-button" id="reject-draw" type="button">Rechazar</button>
+            </div>
+          </section>
+
+          <section class="panel-section game-actions">
+            <div class="mp-action-row">
+              <button class="secondary-button full-button" id="offer-draw" type="button" disabled>Ofrecer tablas</button>
+              <button class="danger-button" id="resign" type="button" disabled>Rendirse</button>
+            </div>
+            <button class="text-button" id="copy-pgn" type="button" disabled>Copiar partida en PGN</button>
+          </section>
+
+          <footer class="panel-footer"><span>Reglas de ajedrez · Sin cuentas</span><span class="version-label">v2.1.1</span></footer>
+        </aside>
+      </main>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <dialog id="promotion-dialog" class="promotion-dialog">
+      <form method="dialog">
+        <div class="dialog-kicker">PROMOCIÓN</div>
+        <h2>¿En qué pieza quieres convertir el peón?</h2>
+        <div class="promotion-options">
+          <button type="button" data-promotion="q">♛<span>Dama</span></button>
+          <button type="button" data-promotion="r">♜<span>Torre</span></button>
+          <button type="button" data-promotion="b">♝<span>Alfil</span></button>
+          <button type="button" data-promotion="n">♞<span>Caballo</span></button>
+        </div>
+        <button class="dialog-cancel" id="cancel-promotion" type="button">Cancelar</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/multiplayer.js"></script>
+  </body>
+</html>

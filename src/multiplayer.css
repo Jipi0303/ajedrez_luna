@@ -1,0 +1,72 @@
+/* Estilos específicos de multijugador. La base visual viene de style.css. */
+.mp-topbar-status { display: flex; align-items: center; gap: 9px; color: #93a2ac; font-size: 11px; font-weight: 700; }
+.mp-topbar-status .live-dot { background: #c2a76b; }
+.mp-topbar-status .live-dot.connected { background: #8fc39c; box-shadow: 0 0 0 4px rgba(143,195,156,.1); }
+.mp-topbar-status .live-dot.disconnected { background: #e38b82; }
+.mp-player-copy { min-width: 0; }
+.mp-player-copy .player-name { overflow: hidden; max-width: 230px; text-overflow: ellipsis; white-space: nowrap; }
+.mp-room-divider { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; color: #71818d; font-size: 10px; }
+.mp-room-divider::before, .mp-room-divider::after { height: 1px; flex: 1; background: rgba(150,169,181,.16); content: ''; }
+.mp-input { width: 100%; height: 42px; padding: 0 12px; border: 1px solid #3b4b56; border-radius: 8px; outline: none; background: #111b23; color: #e4eaed; font: 12px 'DM Sans','Segoe UI',sans-serif; }
+.mp-input::placeholder { color: #657681; }
+.mp-input:focus { border-color: #9bc1a5; box-shadow: 0 0 0 3px rgba(155,193,165,.1); }
+.mp-input:disabled { opacity: .55; }
+.mp-label-gap { margin-top: 14px; }
+.mp-create-row { display: flex; margin-top: 11px; }
+.mp-create-row .primary-button { width: 100%; min-height: 42px; }
+.mp-join-row { display: flex; gap: 8px; }
+.mp-join-row .mp-code-input { min-width: 0; text-transform: uppercase; letter-spacing: 1.3px; font-weight: 800; }
+.mp-join-row .secondary-button { flex: 0 0 auto; min-width: 88px; }
+.mp-room-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.mp-room-actions .text-button { min-height: 24px; }
+.mp-room-label { color: #8fa99a; font: 800 10px 'Manrope',sans-serif; letter-spacing: .8px; }
+.mp-action-row { display: flex; gap: 8px; }
+.mp-action-row .full-button { flex: 1; }
+.danger-button { min-height: 38px; padding: 0 12px; border: 1px solid rgba(180,105,98,.45); border-radius: 8px; background: rgba(142,66,60,.12); color: #e5aaa2; cursor: pointer; font-size: 11px; font-weight: 800; }
+.danger-button:hover:not(:disabled) { border-color: #b96f67; background: rgba(142,66,60,.22); color: #ffc0b9; }
+.danger-button:disabled { opacity: .38; cursor: not-allowed; }
+.mp-action-row + .text-button { align-self: center; }
+#mp-board .square { -webkit-user-select: none; user-select: none; }
+#mp-board.board-locked .square { cursor: default; }
+#mp-board .square:not(:disabled):hover { filter: brightness(1.08); }
+#mp-board .piece { font-size: clamp(30px, 5.8vw, 62px); }
+#mp-board .square.legal-target::after { width: 22%; height: 22%; }
+#mp-board .square.capture-target::after { inset: 4px; border-width: clamp(3px, .65vw, 5px); }
+#mp-board .square.selected-square { box-shadow: inset 0 0 0 4px rgba(231,190,84,.88); }
+#mp-board .square { touch-action: manipulation; }
+#mp-board-overlay .overlay-card { gap: 9px; }
+#mp-board-overlay .overlay-card strong { line-height: 1.35; }
+#mp-board-overlay .overlay-card span:last-child { max-width: 260px; }
+#game-status[data-state="check"] { color: #e6a078; }
+#game-status[data-state="finished"] { color: #e7aaa2; }
+#game-status[data-state="playing"] { color: #c7d9cb; }
+#move-count { white-space: nowrap; }
+#moves-list .move-row { grid-template-columns: 35px minmax(0,1fr) minmax(0,1fr); }
+#draw-section[hidden] { display: none; }
+#draw-section .draw-message { line-height: 1.5; }
+#copy-pgn { width: 100%; }
+
+@media (max-width: 950px) {
+  .main-layout { width: min(760px, 100%); }
+  .play-area { width: min(100%, 690px); margin: 0 auto; }
+  .side-panel { width: 100%; }
+  .start-section { grid-row: span 2; }
+  .mp-player-copy .player-name { max-width: 390px; }
+}
+@media (max-width: 620px) {
+  .app-shell { width: min(100% - 22px, 500px); }
+  .topbar { gap: 10px; }
+  .brand { gap: 7px; font-size: 15px; }
+  .brand-mark { font-size: 24px; }
+  .mp-topbar-status { max-width: 125px; gap: 7px; font-size: 9px; }
+  .mp-player-copy .player-name { max-width: 190px; }
+  #mp-board .piece { font-size: clamp(29px, 10vw, 49px); }
+  .mp-room-actions { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .mp-action-row .danger-button { flex: 0 0 auto; }
+}
+@media (max-width: 390px) {
+  .mp-topbar-status { max-width: 105px; font-size: 8px; }
+  .mp-join-row .secondary-button { min-width: 72px; padding: 0 9px; }
+  .mp-action-row { flex-direction: column; }
+  .mp-action-row .danger-button { width: 100%; }
+}
