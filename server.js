@@ -2,7 +2,29 @@ import { createServer } from 'node:http';
 import { Server } from 'socket.io';
 import { Chess } from 'chess.js';
 
-const httpServer = createServer();
+const httpServer = createServer((req, res) => {
+  if (req.url === '/health') {
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+    });
+
+    res.end(JSON.stringify({
+      status: 'ok',
+      service: 'ajedrez-luna',
+    }));
+
+    return;
+  }
+
+  if (req.url === '/') {
+    res.writeHead(200, {
+      'Content-Type': 'text/plain; charset=utf-8',
+    });
+
+    res.end('Ajedrez Luna multiplayer server is running.');
+  }
+}); 
+
 const allowedOrigins = process.env.FRONTEND_ORIGIN
   ? process.env.FRONTEND_ORIGIN.split(',').map((origin) => origin.trim()).filter(Boolean)
   : '*';
